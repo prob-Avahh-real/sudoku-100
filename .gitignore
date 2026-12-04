@@ -1,0 +1,5 @@
+# 机器相关与构建产物
+.DS_Store
+
+# Android 由 android/.gitignore 覆盖（build/、local.properties、assets/public 等）
+# node_modules 为符号链接，git 不跟踪

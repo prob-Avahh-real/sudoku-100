@@ -56,6 +56,14 @@
     return ch === EMPTY ? 0 : ch.charCodeAt(0) - 48;
   }
 
+  /* The digit VISIBLE at a cell: the given digit if any, else the
+   * user-filled digit. This is the single authority for rendering —
+   * callers must never compose given/filled themselves. */
+  function cellDigit(state, cell) {
+    var g = state.given.charCodeAt(cell);
+    return g >= 49 ? g - 48 : filledDigit(state, cell);
+  }
+
   function snapshot(state) {
     return { filled: state.filled, notes: state.notes.slice() };
   }
@@ -261,6 +269,7 @@
     createState: createState,
     isGiven: isGiven,
     filledDigit: filledDigit,
+    cellDigit: cellDigit,
     placeDigit: placeDigit,
     eraseCell: eraseCell,
     toggleNote: toggleNote,

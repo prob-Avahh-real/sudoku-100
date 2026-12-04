@@ -116,6 +116,7 @@ body {
 
 .lv-cell {
   position: relative;
+  min-width: 0; /* allow 1fr columns to shrink below button min-content */
   aspect-ratio: 1;
   display: grid;
   place-items: center;

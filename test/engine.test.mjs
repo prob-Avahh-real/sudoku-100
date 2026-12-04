@@ -47,6 +47,23 @@ test('engine: givens are not overwritable, empties are', () => {
   assert.equal(E.filledDigit(s, empty), 9);
 });
 
+test('engine: cellDigit is the single render authority (given > filled > 0)', () => {
+  const s = E.createState(1, P1);
+  // given cell: returns the puzzle digit even though state.filled is 0 there
+  const g = GIVEN_IDX;
+  const gd = Number(P1.charAt(g));
+  assert.ok(gd >= 1 && gd <= 9, 'test setup: GIVEN_IDX must be a given cell');
+  assert.equal(E.filledDigit(s, g), 0, 'filled array does not store givens');
+  assert.equal(E.cellDigit(s, g), gd, 'cellDigit must surface the given digit');
+  // filled cell
+  const i = EMPTIES[0];
+  E.placeDigit(s, i, safeDigit(s, i));
+  assert.equal(E.cellDigit(s, i), E.filledDigit(s, i));
+  // empty cell
+  const e2 = EMPTIES[1];
+  assert.equal(E.cellDigit(s, e2), 0);
+});
+
 test('engine: tapping the same digit again erases (toggle); overwrite replaces', () => {
   const s = E.createState(1, P1);
   const i = EMPTIES[0];

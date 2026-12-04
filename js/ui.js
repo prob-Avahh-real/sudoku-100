@@ -11,6 +11,18 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
+  // The factory is created in the scope OUTSIDE the IIFE, so the IIFE's
+  // `root` param is NOT in scope here. Resolve the namespace at call time:
+  // browser -> globalThis.SUDOKU (populated by the script load order),
+  // Node (tests) -> require fallback. Never reference `root` in the factory.
+  function SUDOKU_NS() {
+    if (typeof globalThis !== 'undefined' && globalThis.SUDOKU) return globalThis.SUDOKU;
+    if (typeof module === 'object' && module.exports && typeof require === 'function') {
+      return { Engine: require('./engine.js'), Data: require('./data.js') };
+    }
+    return {};
+  }
+
   var BAND_NAMES = ['入门', '入门', '简单', '简单', '普通', '普通', '中等', '中等', '困难', '专家'];
 
   var els = {};
@@ -89,7 +101,7 @@
   /* ---------------- board ---------------- */
 
   function renderBoard(state, sel) {
-    var E = root.SUDOKU.Engine;
+    var E = SUDOKU_NS().Engine;
     var conflicts = E.conflicts(state);
     var conflictSet = {};
     for (var i = 0; i < conflicts.length; i++) conflictSet[conflicts[i]] = 1;
@@ -99,13 +111,13 @@
       selRow = E.PEERS.rows[sel];
       selCol = E.PEERS.cols[sel];
       selBox = E.PEERS.boxes[sel];
-      selDigit = E.filledDigit(state, sel);
+      selDigit = E.cellDigit(state, sel);
     }
 
     var html = '';
     for (var c = 0; c < E.CELLS; c++) {
       var r = (c / 9) | 0, col = c % 9;
-      var digit = E.filledDigit(state, c);
+      var digit = E.cellDigit(state, c);
       var isGiven = E.isGiven(state, c);
       var notes = state.notes[c];
 
@@ -146,7 +158,7 @@
   }
 
   function bandOf(level) {
-    var D = root.SUDOKU.Data;
+    var D = SUDOKU_NS().Data;
     return D ? D.bandOf(level) : 0;
   }
 
@@ -174,10 +186,10 @@
   }
 
   function countLeft(state, digit) {
-    var E = root.SUDOKU.Engine;
+    var E = SUDOKU_NS().Engine;
     var n = 9;
     for (var i = 0; i < E.CELLS; i++) {
-      if (state.given.charAt(i) === String(digit) || E.filledDigit(state, i) === digit) n--;
+      if (E.cellDigit(state, i) === digit) n--;
     }
     return n;
   }

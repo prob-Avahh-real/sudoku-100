@@ -1,4 +1,4 @@
-package com.skat.sum15;
+package com.skat.sudoku100;
 
 import com.getcapacitor.BridgeActivity;
 

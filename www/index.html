@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2ea">
+  <title>数独100</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button id="btn-back" class="btn-back" hidden aria-label="返回">‹</button>
+      <div>
+        <div id="title" class="title">数独100</div>
+        <div id="subtitle" class="subtitle">共 100 关 · 难度渐增</div>
+      </div>
+      <div class="grow"></div>
+      <button id="btn-music" class="chip">♪ 音乐</button>
+      <button id="btn-sfx" class="chip">♪ 音效</button>
+    </header>
+
+    <main id="screen-levels">
+      <div id="level-grid"></div>
+    </main>
+
+    <main id="screen-board" hidden>
+      <div class="board-hud">
+        <div>
+          <span id="hud-level" class="lvl-name">第 1 关</span>
+          <span id="hud-band" class="lvl-band">入门</span>
+        </div>
+        <span id="hud-timer" class="timer">⏱ 0:00</span>
+      </div>
+      <div id="board-wrap">
+        <div id="board"></div>
+      </div>
+      <div id="pad">
+        <div id="pad-digits"></div>
+        <div id="pad-tools">
+          <button class="tool" data-tool="undo">撤销</button>
+          <button class="tool" data-tool="erase">擦除</button>
+          <button class="tool" data-tool="notes">笔记</button>
+          <button class="tool" data-tool="restart">重开</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="win-overlay" hidden>
+    <div id="win"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

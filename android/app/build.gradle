@@ -1,11 +1,11 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace "com.skat.sum15"
+    namespace "com.skat.sudoku100"
     compileSdk rootProject.ext.compileSdkVersion
     buildToolsVersion "34.0.0"
     defaultConfig {
-        applicationId "com.skat.sum15"
+        applicationId "com.skat.sudoku100"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
